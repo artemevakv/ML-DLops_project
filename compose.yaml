@@ -7,5 +7,17 @@ services:
     volumes:
       - model-data:/app/artifacts
 
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    volumes:
+      - model-data:/app/artifacts
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
 volumes:
   model-data:

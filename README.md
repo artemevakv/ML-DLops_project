@@ -21,3 +21,21 @@ jupyter lab
 ```
 
 Откройте `MLOPS_project.ipynb` и выполните ячейки сверху вниз.
+
+Обучение и API из корня проекта:
+
+```bash
+docker compose up --build
+```
+
+Сервис `train` читает данные из S3, сохраняет `model.pkl` в том и завершается. Сервис `api` стартует после этого и слушает порт 8000. Ключи по-прежнему берутся из переменных `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` (а если локально, то из файла `.env`).
+
+Пример запроса:
+
+```bash
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"latitude":51.51,"longitude":-0.12,"accommodates":2,"bathrooms":1,"bedrooms":1,"beds":1,"minimum_nights":1,"neighbourhood_cleansed":"Westminster","property_type":"Entire rental unit","room_type":"Entire home/apt"}'
+```
+
+Ответ: `{"predicted_price": 301.7}`

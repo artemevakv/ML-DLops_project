@@ -1,4 +1,5 @@
 import pickle
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import pandas as pd
@@ -6,8 +7,8 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 MODEL_PATH = Path("/app/artifacts/model.pkl")
+model = None
 
-app = FastAPI()
 
 def load_model():
     if not MODEL_PATH.is_file():
@@ -15,7 +16,16 @@ def load_model():
     with MODEL_PATH.open("rb") as file:
         return pickle.load(file)
 
-model = load_model()
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    global model
+    if model is None:
+        model = load_model()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 class Listing(BaseModel):
     latitude: float

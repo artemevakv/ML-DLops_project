@@ -39,14 +39,12 @@ st.caption(
 def load_table(uploaded, example_path):
     if uploaded is None:
         frame = pd.read_csv(example_path)
-        source = "пример из проекта"
     else:
         try:
             frame = pd.read_csv(uploaded)
         except Exception as error:
             st.error(f"Не удалось прочитать CSV: {error}")
             st.stop()
-        source = uploaded.name
     if PRICE not in frame.columns:
         st.error("В CSV нужен столбец predicted_price.")
         st.stop()
@@ -56,7 +54,7 @@ def load_table(uploaded, example_path):
     if frame.empty:
         st.error("В столбце predicted_price нет чисел.")
         st.stop()
-    return frame, source
+    return frame
 
 
 def summary(series):
@@ -124,8 +122,8 @@ with right:
         help="Столбец predicted_price обязателен. room_type нужен для графика по типу жилья.",
     )
 
-baseline, base_source = load_table(base_file, EXAMPLES["Базовая"])
-current, new_source = load_table(new_file, EXAMPLES["Новая"])
+baseline = load_table(base_file, EXAMPLES["Базовая"])
+current = load_table(new_file, EXAMPLES["Новая"])
 
 count_label = f"{len(current):,}".replace(",", " ")
 median_delta = current[PRICE].median() - baseline[PRICE].median()
@@ -134,7 +132,7 @@ m1, m2, m3 = st.columns(3)
 m1.metric("Объектов в новой", count_label)
 m2.metric("Медиана, £", f"{current[PRICE].median():.0f}", f"{median_delta:+.0f} к базовой", delta_color="off")
 m3.metric("Среднее, £", f"{current[PRICE].mean():.0f}", f"{mean_delta:+.0f} к базовой", delta_color="off")
-st.caption(f"Базовая: {base_source}. Новая: {new_source}.")
+st.subheader("Сравнение июня и сентября")
 
 numbers = pd.DataFrame(
     {"Базовая": summary(baseline[PRICE]), "Новая": summary(current[PRICE])},
@@ -143,7 +141,6 @@ numbers = pd.DataFrame(
 st.table(numbers)
 
 st.subheader("Распределение прогнозов")
-st.caption("Доля объявлений в каждом интервале, поэтому разный размер выборок не мешает сравнению.")
 shares = pd.concat(
     [distribution(baseline, "Базовая"), distribution(current, "Новая")],
     ignore_index=True,

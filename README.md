@@ -18,7 +18,9 @@
 - endpoint: `https://storage.yandexcloud.net`
 - region: `ru-central1`
 - bucket: `mlops26-course-bucket`
-- key: `prepared/train.csv`
+- key: `prepared/listings.csv`
+
+В файле три снимка Inside Airbnb London. Март 2026 (`2026-03-21`) — обучение, июнь (`2026-06-19`) — validation, сентябрь (`2026-09-17`) — тест. Модель учится только на марте. Метрики считаются на сентябре.
 
 Ключи доступа не хранятся в репозитории. 
 Перед запуском задайте переменные окружения `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY`. Локально их можно положить в файл `.env` в корне проекта. Ноутбук подхватывает этот файл, если он есть, и не перезаписывает уже заданные переменные.
@@ -49,4 +51,4 @@ curl -X POST http://localhost:8000/predict \
   -d '{"latitude":51.51,"longitude":-0.12,"accommodates":2,"bathrooms":1,"bedrooms":1,"beds":1,"minimum_nights":1,"neighbourhood_cleansed":"Westminster","property_type":"Entire rental unit","room_type":"Entire home/apt"}'
 ```
 
-Ответ: `{"predicted_price": 301.7}`
+Ответ: `{"predicted_price": 286.87}`

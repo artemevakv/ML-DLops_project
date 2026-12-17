@@ -7,3 +7,5 @@ secretkeys.py
 *.pkl
 mlruns/
 mlartifacts/
+mlflow.db
+mlflow.db-journal

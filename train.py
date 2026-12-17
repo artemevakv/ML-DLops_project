@@ -55,7 +55,7 @@ def split_by_snapshot(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.
     return train_df, val_df, test_df
 
 
-def build_pipeline() -> Pipeline:
+def build_pipeline(alpha: float = 1.0) -> Pipeline:
     preprocessor = ColumnTransformer(
         transformers=[
             ("numbers", Pipeline([
@@ -70,7 +70,7 @@ def build_pipeline() -> Pipeline:
     )
     return Pipeline([
         ("prepare", preprocessor),
-        ("model", Ridge(alpha=1.0)),
+        ("model", Ridge(alpha=alpha)),
     ])
 
 

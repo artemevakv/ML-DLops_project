@@ -38,7 +38,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Необходимо выполнить ноутбук `MLOPS_project.ipynb`.
+Необходимо выполнить ноутбук `01_training.ipynb`.
 
 3. Обучение и API из корня проекта:
 
